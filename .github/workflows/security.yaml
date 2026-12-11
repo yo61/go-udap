@@ -48,15 +48,15 @@ jobs:
           go-version-file: go.mod
 
       - name: Install govulncheck
-        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
 
       - name: Run govulncheck (SARIF)
-        id: govulncheck
-        # govulncheck exits non-zero on findings; we still want SARIF
-        # uploaded in that case. `continue-on-error` lets us upload,
-        # then re-fail the job in the final step.
-        continue-on-error: true
-        run: govulncheck -format sarif ./... > govulncheck.sarif
+        # govulncheck repeats identical stacks; upload-sarif rejects them as non-unique.
+        run: |
+          set -o errexit -o nounset -o pipefail
+          govulncheck -format sarif ./... \
+            | jq '(.runs[].results[] | select(.stacks) | .stacks) |= unique' \
+            > govulncheck.sarif
 
       - name: Upload SARIF
         if: always()
@@ -65,11 +65,9 @@ jobs:
           sarif_file: govulncheck.sarif
           category: govulncheck
 
-      - name: Fail job if govulncheck found something
-        if: steps.govulncheck.outcome == 'failure'
-        run: |
-          echo "::error::govulncheck reported one or more vulnerabilities. See SARIF upload above and the Security tab for details."
-          exit 1
+      - name: Fail on reachable vulnerabilities
+        # SARIF mode always exits 0; text mode exits 3 on any called vulnerable symbol.
+        run: govulncheck ./...
 
   sbom-scan:
     name: sbom-scan

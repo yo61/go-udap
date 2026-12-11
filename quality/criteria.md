@@ -148,7 +148,10 @@ validation without reaching the flag conflict it was named for.
 ## Source: PR #213 (fast-uri re-pin + Go 1.27.1); recurring across #115,
 #129, #171, #179, #188, #241, #242, #269, #270
 
-## Last triggered: 2026-11-03 (Dependabot alert #14 — GHSA-g3hv-75wg-m249
+## Last triggered: 2026-12-11 (GO-2026-7052/-7038/-6859 against go
+1.27.3; directive moved to 1.27.5; reproduced on main's tree with
+`GOTOOLCHAIN=go1.27.3` before trusting the clean result). Previously
+2026-11-03 (Dependabot alert #14 — GHSA-g3hv-75wg-m249
 flagged minimatch@3.1.5, but the vulnerable code starts at 7.0.0, and a
 ^11 override would have broken serve-handler's `require('minimatch')()`
 call; dismissed as inaccurate). Previously 2026-10-23 (#269 —

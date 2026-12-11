@@ -305,7 +305,7 @@ tasks:
       GO_DIRECTIVE:
         sh: go list -m -f '{{"{{"}}.GoVersion{{"}}"}}'
     cmds:
-      - GOTOOLCHAIN=go{{.GO_DIRECTIVE}} go run golang.org/x/vuln/cmd/govulncheck@latest -show verbose ./...
+      - GOTOOLCHAIN=go{{.GO_DIRECTIVE}} go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 -show verbose ./...
       - |
         if command -v grype >/dev/null 2>&1; then
           git ls-files --others --ignored --exclude-standard --directory \
