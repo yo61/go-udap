@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.3](https://github.com/yo61/go-udap/compare/v3.0.2...v3.0.3) (2026-12-12)
+
+
+### Dependencies
+
+* bump Go to 1.27.5 and fix the govulncheck gate ([#300](https://github.com/yo61/go-udap/issues/300)) ([c82b8ce](https://github.com/yo61/go-udap/commit/c82b8cee4ae5c97f771b4e8f7ce80e23f6f9af1b))
+
 ## [3.0.2](https://github.com/yo61/go-udap/compare/v3.0.1...v3.0.2) (2026-11-07)
 
 
