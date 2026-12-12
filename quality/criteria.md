@@ -232,3 +232,26 @@ empty `read`, but `global-flags.mdx` still said empty results give `[]`
 
 ## Last triggered: 2026-11-03 (#282 — the comparison showed serve and
 sirv-cli both skipped Pages' trailing-slash redirect)
+
+---
+
+## Category: CI gates and tool pinning
+
+## Criteria:
+
+    - A scanner step that gates CI is shown to exit non-zero on a tree
+      with a known finding, not only to pass on a clean one. A gate whose
+      tool exits 0 in the mode CI runs (govulncheck `-format sarif`) is
+      dead even though the job looks wired up.
+    - A tool installed inside a CI `run:` step or a Taskfile command is
+      pinned to an exact version, not `@latest`. Dependabot and
+      `jactionlint --online` only see `uses:` refs, so nothing else
+      catches a floating install.
+
+## Severity: warning
+
+## Source: PR #300 / decision 2026-12-11-pin-go-install-tools — the
+govulncheck gate never failed because SARIF mode exits 0, and
+`govulncheck@latest` / `goimports@latest` floated outside every pin check
+
+## Last triggered: 2026-12-11 (#300)
