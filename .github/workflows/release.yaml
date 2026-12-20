@@ -71,7 +71,7 @@ jobs:
       # scan here — that scan must wait until the tag ref exists (final
       # step), or it walks full history and opens a phantom major-bump PR.
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a  # v5.0.2
         with:
           token: ${{ steps.create_token.outputs.token }}
           config-file: .release-please-config.json
@@ -102,7 +102,7 @@ jobs:
       # skip-github-release avoids re-processing the release the first step
       # already created.
       - name: Open or update the next-version Release PR
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a  # v5.0.2
         with:
           token: ${{ steps.create_token.outputs.token }}
           config-file: .release-please-config.json
