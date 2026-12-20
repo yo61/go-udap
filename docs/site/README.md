@@ -23,17 +23,9 @@ Open http://localhost:3000 with your browser to see the result.
 pnpm types:check
 ```
 
-The step order in that script matters and is not cosmetic. `next typegen`
-loads `next.config.mjs`, which applies `createMDX()`, and the plugin
-truncates `.source/*.ts` before rewriting them — asynchronously, so the
-files can still be empty when the process exits. Anything that reads them
-afterwards then fails with `File '.source/server.ts' is not a module`,
-intermittently. Running `fumadocs-mdx` *after* `next typegen` regenerates
-them, so `tsc` always sees complete files. Do not reorder these.
-
-`next build` is unaffected: it drives the same plugin in-process and waits
-for generation, which is why CI stayed green while `pnpm types:check` did
-not.
+`next typegen` writes the route types that `tsc` needs. Collections are
+defined in `lib/source.ts` with the `fumadocs-mdx/macro` API and compiled by
+Next's bundler, so there is no separate code-generation step.
 
 ## Explore
 
@@ -50,7 +42,8 @@ In the project, you can see:
 
 ### Fumadocs MDX
 
-A `source.config.ts` config file has been included, you can customise different options like frontmatter schema.
+The docs collection is defined with `defineDocs()` from `fumadocs-mdx/macro`
+in `lib/source.ts`; its frontmatter and `meta.json` schemas are set there.
 
 Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
 

@@ -6,12 +6,11 @@
     "build": "next build",
     "dev": "next dev",
     "dev:local": "BASE_PATH= next dev",
-    "types:check": "next typegen && fumadocs-mdx && tsc --noEmit",
-    "postinstall": "fumadocs-mdx"
+    "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "fumadocs-core": "16.20.4",
-    "fumadocs-mdx": "15.6.6",
+    "fumadocs-mdx": "16.1.2",
     "fumadocs-ui": "16.20.4",
     "lucide-react": "^1.90.0",
     "next": "16.5.1",
