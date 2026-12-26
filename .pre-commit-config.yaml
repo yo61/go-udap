@@ -18,7 +18,7 @@ repos:
         stages: [commit-msg]
         additional_dependencies: ['@commitlint/config-conventional']
   - repo: https://github.com/jdx/jactionlint
-    rev: 78d575f30adb2ba976bff105df28d1c152f2b14e  # frozen: v2.7.1
+    rev: e96132ce6c8d7f0053b56b652f86d8b5ae3e8ef5  # frozen: v3.1.0
     hooks:
       - id: jactionlint
   - repo: local
