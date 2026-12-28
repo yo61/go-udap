@@ -245,7 +245,7 @@ sirv-cli both skipped Pages' trailing-slash redirect)
       dead even though the job looks wired up.
     - A tool installed inside a CI `run:` step or a Taskfile command is
       pinned to an exact version, not `@latest`. Dependabot and
-      `jactionlint --online` only see `uses:` refs, so nothing else
+      `arbitre --online` only see `uses:` refs, so nothing else
       catches a floating install.
 
 ## Severity: warning
