@@ -17,10 +17,16 @@ repos:
       - id: commitlint
         stages: [commit-msg]
         additional_dependencies: ['@commitlint/config-conventional']
-  - repo: https://github.com/jdx/jactionlint
-    rev: 78d575f30adb2ba976bff105df28d1c152f2b14e  # frozen: v2.7.1
+  # arbitre publishes no hooks of its own; prek installs this PyPI pin.
+  - repo: local
     hooks:
-      - id: jactionlint
+      - id: arbitre
+        name: Lint GitHub Actions files
+        entry: arbitre
+        language: python
+        additional_dependencies: [arbitre==3.1.0]
+        types: [yaml]
+        files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
   - repo: local
     hooks:
       - id: pnpm-overrides-cite-advisory
