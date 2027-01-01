@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.1.0](https://github.com/yo61/go-udap/compare/v3.0.3...v3.1.0) (2027-01-01)
+
+
+### Features
+
+* support installing with go install ([#317](https://github.com/yo61/go-udap/issues/317)) ([5d9286d](https://github.com/yo61/go-udap/commit/5d9286de237112bd8e3de8f26440faf1bef80f26))
+
 ## [3.0.3](https://github.com/yo61/go-udap/compare/v3.0.2...v3.0.3) (2026-12-12)
 
 
