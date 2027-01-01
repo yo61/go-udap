@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // MockTransport implements udap.Transport over an in-process Network.

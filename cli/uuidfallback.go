@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // maybeFillUUID populates device.UUID via the get_uuid UCP method

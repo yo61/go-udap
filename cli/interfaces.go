@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // enumerateInterfaces is a seam for tests.

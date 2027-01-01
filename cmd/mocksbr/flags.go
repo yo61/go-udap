@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"go-udap/mocksbr"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/mocksbr"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // deviceOverride holds a parsed --device flag.

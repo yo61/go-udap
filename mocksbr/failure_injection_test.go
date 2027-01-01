@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // Failure injection — DeviceConfig.Unreachable

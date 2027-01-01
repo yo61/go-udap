@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // factoryDefaults is the NVRAM contents of every freshly-instantiated

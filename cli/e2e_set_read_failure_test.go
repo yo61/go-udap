@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/mocksbr"
+	"github.com/yo61/go-udap/v3/mocksbr"
 )
 
 // TestE2ESetErrorsWhenPriorReadFails locks in the fix for review

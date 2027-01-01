@@ -1,4 +1,4 @@
-module go-udap
+module github.com/yo61/go-udap/v3
 
 go 1.27.5
 

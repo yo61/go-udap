@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/mocksbr"
+	"github.com/yo61/go-udap/v3/mocksbr"
 )
 
 // TestE2ESetFactoryFreshDefaultsToWired covers the auto-default behavior

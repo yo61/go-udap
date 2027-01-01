@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"go-udap/cli"
+	"github.com/yo61/go-udap/v3/cli"
 )
 
 func main() {

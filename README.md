@@ -36,7 +36,7 @@ brew install yo61/tap/go-udap
 # https://github.com/yo61/go-udap/releases
 ```
 
-Full install options (Homebrew, binary download, building from
+Full install options (Homebrew, binary download, `go install`, building from
 source) live in the
 [installation guide](https://yo61.github.io/go-udap/how-to/install-go-udap/).
 

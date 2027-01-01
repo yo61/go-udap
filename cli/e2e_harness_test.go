@@ -6,8 +6,8 @@ import (
 	"io"
 	"testing"
 
-	"go-udap/mocksbr"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/mocksbr"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // e2eEnv hosts an in-process mocksbr.Network that CLI invocations can

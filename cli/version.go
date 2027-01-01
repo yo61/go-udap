@@ -6,6 +6,7 @@ import (
 	"runtime"
 	"runtime/debug"
 	"strconv"
+	"strings"
 
 	"github.com/spf13/cobra"
 )
@@ -38,9 +39,22 @@ func runRoot(cmd *cobra.Command, _ []string) error {
 		return renderResult(cmd, newBuildInfoResult())
 	}
 	if flagVersion {
-		return renderResult(cmd, versionResult{Name: programName, Version: Version})
+		return renderResult(cmd, versionResult{Name: programName, Version: resolvedVersion()})
 	}
 	return cmd.Help()
+}
+
+// resolvedVersion returns the linker-stamped version, else the module
+// version Go records for `go install` and VCS builds, else "dev".
+func resolvedVersion() string {
+	if Version != unstampedVersion {
+		return Version
+	}
+	info, ok := readBuildInfo()
+	if !ok || info.Main.Version == "" || info.Main.Version == "(devel)" {
+		return unstampedVersion
+	}
+	return strings.TrimPrefix(info.Main.Version, "v")
 }
 
 // versionResult is the Result of --version.
@@ -73,7 +87,7 @@ type buildInfoResult struct {
 }
 
 func newBuildInfoResult() buildInfoResult {
-	r := buildInfoResult{Name: programName, Version: Version, GoVersion: runtime.Version()}
+	r := buildInfoResult{Name: programName, Version: resolvedVersion(), GoVersion: runtime.Version()}
 	info, ok := readBuildInfo()
 	if !ok {
 		return r

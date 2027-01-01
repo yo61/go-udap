@@ -11,7 +11,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // stubInterfaces replaces the enumerateInterfaces seam with a fixed list.
@@ -156,6 +156,54 @@ func setVersion(t *testing.T, v string) {
 	prev := Version
 	Version = v
 	t.Cleanup(func() { Version = prev })
+}
+
+func TestE2EVersionFallsBackToModuleVersion(t *testing.T) {
+	const pseudo = "3.1.1-0.20270101184216-abcdef123456+dirty"
+	cases := map[string]struct {
+		stamped, module, want string
+	}{
+		"go install of a release":     {"dev", "v3.1.0", "3.1.0"},
+		"go build in a checkout":      {"dev", "v" + pseudo, pseudo},
+		"linker stamp wins":           {"9.8.7", "v3.1.0", "9.8.7"},
+		"no version recorded":         {"dev", "", "dev"},
+		"placeholder version ignored": {"dev", "(devel)", "dev"},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			setVersion(t, tc.stamped)
+			prev := readBuildInfo
+			readBuildInfo = func() (*debug.BuildInfo, bool) {
+				return &debug.BuildInfo{Main: debug.Module{Version: tc.module}}, true
+			}
+			t.Cleanup(func() { readBuildInfo = prev })
+
+			env := startMockEnv(t, 0)
+			for _, flag := range []string{"--version", "--build-info"} {
+				stdout, stderr, exitCode := env.runCLI(t, flag)
+				if exitCode != 0 {
+					t.Fatalf("%s: exit code %d, want 0; stderr:\n%s", flag, exitCode, stderr)
+				}
+				got, _, _ := strings.Cut(stdout, "\n")
+				if want := "go-udap " + tc.want; got != want {
+					t.Errorf("%s: got %q, want %q", flag, got, want)
+				}
+			}
+		})
+	}
+}
+
+func TestE2EVersionWithoutBuildInfoIsDev(t *testing.T) {
+	setVersion(t, "dev")
+	prev := readBuildInfo
+	readBuildInfo = func() (*debug.BuildInfo, bool) { return nil, false }
+	t.Cleanup(func() { readBuildInfo = prev })
+
+	env := startMockEnv(t, 0)
+	stdout, _, exitCode := env.runCLI(t, "--version")
+	if exitCode != 0 || stdout != "go-udap dev\n" {
+		t.Errorf("got %q (exit %d), want %q (exit 0)", stdout, exitCode, "go-udap dev\n")
+	}
 }
 
 func TestE2EBuildInfoWithoutVCSReportsVCSFieldsAsNull(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"sync"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // Network is one or more virtual SBR devices sharing a single inbound

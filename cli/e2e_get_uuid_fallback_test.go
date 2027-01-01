@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/mocksbr"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/mocksbr"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // When discovery omits TLV 0x0d, the CLI should fall back to get_uuid

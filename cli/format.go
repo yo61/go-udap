@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"go-udap/cli/output"
+	"github.com/yo61/go-udap/v3/cli/output"
 )
 
 // Command annotations that decide where a format flag is accepted.

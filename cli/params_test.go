@@ -3,7 +3,7 @@ package cli
 import (
 	"testing"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // TestParamFlagsCoverAllParameters guards against forgetting to surface

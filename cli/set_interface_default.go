@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // applyInterfaceDefault substitutes a concrete value for the NVRAM

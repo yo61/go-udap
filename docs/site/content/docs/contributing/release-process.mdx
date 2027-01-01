@@ -49,7 +49,13 @@ first release can run:
 | On a tagged commit `v0.3.0`      | `go-udap 0.3.0`                  |
 | 2 commits past v0.3.0            | `go-udap 0.3.0-2-gabc1234`       |
 | Same with uncommitted changes    | `go-udap 0.3.0-2-gabc1234-dirty` |
-| `go install` / no Taskfile build | `go-udap dev`                    |
+| `go install ...@v3.1.0`          | `go-udap 3.1.0`                  |
+| Plain `go build` in a checkout   | `go-udap 3.1.1-0.<time>-<hash>`  |
+| `go run .`                       | `go-udap dev`                    |
+
+`task build` and GoReleaser stamp the version through the linker. The
+other rows use the version Go records in the binary; a plain `go build`
+with uncommitted changes adds `+dirty`.
 
 ## Smoke-testing the release pipeline locally
 
@@ -75,3 +81,17 @@ no version-bumping commits since the last tag.
 
 Use `docs:` (not `feat(docs):`) for documentation-only changes;
 release-please follows the conventional-commits *type*, not the scope.
+
+## Major versions change the module path
+
+Go requires the module path to end in the major version, so v4 must be
+released from `github.com/yo61/go-udap/v4`. release-please does not
+change the path. Update it in the PR that makes the breaking change:
+
+- the `module` line in `go.mod` and every import of the module
+- the `-X` flags in `.goreleaser.yaml` and `Taskfile.yaml`
+- the `/v3` paths in `README.md`, `CLAUDE.md` and the docs site
+
+The `module-path-matches-release` hook fails the Release PR if the path
+is behind the version being released, or if an `-X` flag names a
+different module. It does not check the docs.

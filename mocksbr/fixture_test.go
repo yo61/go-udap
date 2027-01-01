@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // TestDiscoveryFactoryMatchesFixture reproduces the captured factory

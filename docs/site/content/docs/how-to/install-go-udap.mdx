@@ -3,7 +3,7 @@ title: Install go-udap
 description: Get the go-udap binary onto your machine
 ---
 
-Three options, in order of preference for most users.
+Four options, in order of preference for most users.
 
 ## Options
 
@@ -39,9 +39,26 @@ shasum -a 256 -c SHA256SUMS
 Extract the archive; put the `go-udap` (or `go-udap.exe`) binary on
 your `PATH`.
 
+### go install
+
+Requires Go 1.27.5 or later.
+
+```bash
+go install github.com/yo61/go-udap/v3@latest
+```
+
+This puts `go-udap` in `$(go env GOPATH)/bin`, or in `$GOBIN` if you set
+it; that directory must be on your `PATH`. Only the binary is installed:
+there are no man pages, and you
+[install shell completions](./install-shell-completions.mdx) yourself.
+Run the same command again to upgrade.
+
+Use the full path including `/v3`. Without it, Go picks an old release
+that can't be installed this way.
+
 ### Build from source
 
-Requires Go 1.27.3 or later.
+Requires Go 1.27.5 or later.
 
 ```bash
 git clone https://github.com/yo61/go-udap.git

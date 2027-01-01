@@ -11,14 +11,15 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"go-udap/cli/output"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/cli/output"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
-// Version is the binary version string, surfaced by --version.
-// Set at build time via -ldflags "-X go-udap/cli.Version=...".
-// Defaults to "dev" for un-stamped local builds (e.g. `go install`).
-var Version = "dev"
+const unstampedVersion = "dev"
+
+// Version is set at build time via -ldflags "-X <module>/cli.Version=...".
+// Read it through resolvedVersion, which covers un-stamped builds.
+var Version = unstampedVersion
 
 // defaultTimeout is the default value for --timeout. Single source of
 // truth; consumed by every subcommand via flagTimeout.Value(). PR 2 of

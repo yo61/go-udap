@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/mocksbr"
+	"github.com/yo61/go-udap/v3/mocksbr"
 )
 
 // #110: a device-op timeout must surface as a plain-English message
