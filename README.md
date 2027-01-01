@@ -3,7 +3,7 @@
 [![CI](https://github.com/yo61/go-udap/actions/workflows/ci.yaml/badge.svg)](https://github.com/yo61/go-udap/actions/workflows/ci.yaml)
 [![Docs](https://github.com/yo61/go-udap/actions/workflows/docs.yaml/badge.svg)](https://yo61.github.io/go-udap/)
 [![Release](https://img.shields.io/github/v/release/yo61/go-udap)](https://github.com/yo61/go-udap/releases)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/yo61/go-udap)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/yo61/go-udap)
 
 A small command-line tool that discovers and configures
 [Squeezebox](https://wiki.lyrion.org/) devices over UDAP — the
