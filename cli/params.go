@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"time"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // paramFlag describes one CLI --flag form of a UDAP parameter, derived

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // normalizeMAC accepts MAC addresses written with colons, hyphens, or

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 func TestE2EInterfacesSubcommandSmoke(t *testing.T) {

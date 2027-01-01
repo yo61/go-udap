@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/mocksbr"
+	"github.com/yo61/go-udap/v3/mocksbr"
 )
 
 const paramMAC = "00:04:20:00:00:01"

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/mocksbr"
+	"github.com/yo61/go-udap/v3/mocksbr"
 )
 
 // configuredDevice answers every query; partialDevice has no UUID and

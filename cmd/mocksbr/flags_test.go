@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"go-udap/mocksbr"
+	"github.com/yo61/go-udap/v3/mocksbr"
 )
 
 func TestParseDeviceFlagSlow(t *testing.T) {

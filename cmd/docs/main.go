@@ -24,7 +24,7 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/cobra/doc"
 
-	"go-udap/cli"
+	"github.com/yo61/go-udap/v3/cli"
 )
 
 func main() {

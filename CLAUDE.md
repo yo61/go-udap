@@ -186,7 +186,7 @@ interactive shell.
 - `go-udap reboot MAC` — Reboot the device
 - `go-udap getip MAC` — Query the device's current IP / subnet / gateway via UCP_METHOD_GET_IP (0x0002). Distinct from discovery: discover passively observes; getip actively asks. Supports `--format`/`--json`
 - `go-udap interfaces` — List local network interfaces usable for UDAP discovery (Up + Broadcast + has IPv4 + not loopback). Useful for picking a value for `--bind-interface NAME`. Supports `--format`/`--json`
-- `go-udap --version` / `go-udap --build-info` — Version, or version plus VCS and runtime metadata from `debug.ReadBuildInfo`. Root-only flags; both support `--format`/`--json`
+- `go-udap --version` / `go-udap --build-info` — Version, or version plus VCS and runtime metadata from `debug.ReadBuildInfo`. The version is the linker stamp, else the module version Go recorded, else `dev`. Root-only flags; both support `--format`/`--json`
 
 Global flags: `--timeout DURATION` (default 2s), `--retries N` (default 0), `--verbose`/`-v`, `--help`/`-h`, `--bind-interface NAME`, `--all-interfaces`, `--format`/`-o text|json|csv`, `--json`.
 
@@ -227,6 +227,10 @@ invocations. Windows binaries can be further compressed with UPX
 (`upx --best`).
 
 ## udap package API
+
+The module path is `github.com/yo61/go-udap/v3`; the `/v3` must match the
+release major (`scripts/check-module-path.sh` enforces it). Semver covers
+the CLI, not the Go API.
 
 All operations take a `context.Context`; there are no timeout-based
 shim entry points. The exported surface is:

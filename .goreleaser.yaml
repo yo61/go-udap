@@ -18,7 +18,7 @@ builds:
       - -trimpath
     ldflags:
       - -s -w
-      - -X go-udap/cli.Version={{.Version}}
+      - -X github.com/yo61/go-udap/v3/cli.Version={{.Version}}
     goos:
       - linux
       - darwin

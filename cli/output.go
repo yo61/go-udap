@@ -9,7 +9,7 @@ import (
 	"net"
 	"slices"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // paramValue is one NVRAM parameter and its value.

@@ -41,3 +41,16 @@ repos:
         additional_dependencies: ['bats@1.13.0']
         files: ^scripts/check-pnpm-overrides\.
         pass_filenames: false
+      - id: module-path-matches-release
+        name: module path matches the release major and version stamps
+        entry: scripts/check-module-path.sh
+        language: script
+        files: ^(go\.mod|\.release-please-manifest\.json|\.goreleaser\.yaml|Taskfile\.yaml)$
+        pass_filenames: false
+      - id: module-path-check-tests
+        name: module path check passes its tests
+        entry: bats scripts/check-module-path.bats
+        language: node
+        additional_dependencies: ['bats@1.13.0']
+        files: ^scripts/check-module-path\.
+        pass_filenames: false

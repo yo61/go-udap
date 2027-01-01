@@ -3,7 +3,7 @@ package mocksbr
 import (
 	"testing"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 func TestNewNetworkAutoGeneratesNDevices(t *testing.T) {

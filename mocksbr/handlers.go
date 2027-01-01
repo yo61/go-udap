@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // ScheduledReply is a reply packet plus the time the responding device

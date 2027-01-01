@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"go-udap/mocksbr/testhelper"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/mocksbr/testhelper"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // TestSpawnMockBootsAndRespondsToDiscovery is a Layer 3 smoke test:

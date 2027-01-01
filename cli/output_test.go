@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"go-udap/cli/output"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/cli/output"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 func renderTo(t *testing.T, f output.Format, r output.Result) string {

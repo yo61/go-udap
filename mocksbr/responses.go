@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strconv"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // buildHeader constructs a Packet header for a response from device dev

@@ -17,8 +17,8 @@ import (
 
 	"github.com/spf13/pflag"
 
-	"go-udap/mocksbr"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/mocksbr"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 const usage = `Usage: mocksbr [flags]

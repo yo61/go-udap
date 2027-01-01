@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // ParseINI parses an INI-style stream of key=value lines.

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"go-udap/mocksbr"
-	"go-udap/udap"
+	"github.com/yo61/go-udap/v3/mocksbr"
+	"github.com/yo61/go-udap/v3/udap"
 )
 
 // TestClientDiscoversAllDevices drives a real udap.Client against a
