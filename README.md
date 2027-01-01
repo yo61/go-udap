@@ -3,7 +3,6 @@
 [![CI](https://github.com/yo61/go-udap/actions/workflows/ci.yaml/badge.svg)](https://github.com/yo61/go-udap/actions/workflows/ci.yaml)
 [![Docs](https://github.com/yo61/go-udap/actions/workflows/docs.yaml/badge.svg)](https://yo61.github.io/go-udap/)
 [![Release](https://img.shields.io/github/v/release/yo61/go-udap)](https://github.com/yo61/go-udap/releases)
-[![Go Reference](https://pkg.go.dev/badge/go-udap.svg)](https://pkg.go.dev/go-udap)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/yo61/go-udap)
 
 A small command-line tool that discovers and configures
@@ -39,7 +38,7 @@ brew install yo61/tap/go-udap
 
 Full install options (binary download, `go install`, building from
 source) live in the
-[installation guide](https://yo61.github.io/go-udap/docs/how-to/install-go-udap).
+[installation guide](https://yo61.github.io/go-udap/how-to/install-go-udap/).
 
 ## Quick start
 
@@ -73,7 +72,7 @@ go-udap set 00:04:20:16:06:02 \
 ```
 
 The
-[5-minute tutorial](https://yo61.github.io/go-udap/docs/tutorials/configure-your-first-squeezebox)
+[5-minute tutorial](https://yo61.github.io/go-udap/tutorials/configure-your-first-squeezebox/)
 walks through a full first-time setup, including DHCP vs. static IP and
 recovering a stuck device.
 
@@ -84,11 +83,11 @@ Full documentation lives at
 
 | Section | What lives there |
 | --- | --- |
-| [Tutorial](https://yo61.github.io/go-udap/docs/tutorials/configure-your-first-squeezebox) | Start here — configure a brand-new Squeezebox end-to-end |
-| [How-to guides](https://yo61.github.io/go-udap/docs/how-to) | DHCP, static IP, Wi-Fi WPA2, multi-NIC discovery, recovery |
-| [Reference](https://yo61.github.io/go-udap/docs/reference/commands) | Every subcommand, flag, NVRAM parameter, exit code |
-| [Concepts](https://yo61.github.io/go-udap/docs/concepts) | How UDAP discovery works on the wire, why 26 parameters |
-| [Go API](https://pkg.go.dev/go-udap) | `udap` package — embed UDAP in your own Go programs |
+| [Tutorial](https://yo61.github.io/go-udap/tutorials/configure-your-first-squeezebox/) | Start here — configure a brand-new Squeezebox end-to-end |
+| [How-to guides](https://yo61.github.io/go-udap/how-to/) | DHCP, static IP, Wi-Fi WPA2, multi-NIC discovery, recovery |
+| [Reference](https://yo61.github.io/go-udap/reference/) | Every subcommand, flag, NVRAM parameter, exit code |
+| [Concepts](https://yo61.github.io/go-udap/concepts/) | How UDAP discovery works on the wire, why 26 parameters |
+| [Go API](udap/) | `udap` package — embed UDAP in your own Go programs |
 
 ## Shell completions
 
@@ -107,8 +106,8 @@ discovered MAC addresses, and `--bind-interface` values.
 ## Protocol provenance
 
 go-udap mirrors the Perl
-[Net::UDAP](https://metacpan.org/dist/Net-UDAP) reference
+[Net::UDAP](https://github.com/robinbowes/net-udap) reference
 implementation. Where the two diverge, Net::UDAP is the source of
 truth. See
-[Concepts: What is go-udap?](https://yo61.github.io/go-udap/docs/concepts/what-is-go-udap)
+[Concepts: What is go-udap?](https://yo61.github.io/go-udap/concepts/what-is-go-udap/)
 for the full lineage and the rationale for the rewrite.
