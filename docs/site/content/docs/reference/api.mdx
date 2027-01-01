@@ -4,17 +4,31 @@ description: Using go-udap as a Go library
 ---
 
 go-udap is primarily a CLI but the underlying packages are usable as a
-Go library. The authoritative API reference is auto-generated and
-hosted on **pkg.go.dev**:
+Go library. The API reference is the doc comments in the source. To
+read them, clone the repository and run `go doc`:
 
-[**→ pkg.go.dev/go-udap**](https://pkg.go.dev/go-udap)
+```bash
+git clone https://github.com/yo61/go-udap.git
+cd go-udap
+go doc -all ./udap
+```
 
 ## Packages
 
 | Package | Purpose |
 |---|---|
-| [`udap`](https://pkg.go.dev/go-udap/udap) | Core client, packet types, parameter table, transports. The main public API |
-| [`mocksbr`](https://pkg.go.dev/go-udap/mocksbr) | In-process Squeezebox mock for testing. Implements the same wire protocol as a real device |
+| [`udap`](https://github.com/yo61/go-udap/tree/main/udap) | Core client, packet types, parameter table, transports. The main public API |
+| [`mocksbr`](https://github.com/yo61/go-udap/tree/main/mocksbr) | In-process Squeezebox mock for testing. Implements the same wire protocol as a real device |
+
+## Import from your own module
+
+The module path is `go-udap`, which `go get` cannot download. Point your
+module at the clone instead, adjusting the path to match:
+
+```bash
+go mod edit -require=go-udap@v0.0.0 -replace=go-udap=../go-udap
+go mod tidy
+```
 
 ## Quick example
 
