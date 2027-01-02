@@ -1,0 +1,4 @@
+[tools]
+# Exact, so Renovate's mise manager opens a PR per release. After changing it by hand, run
+# `mise lock`.
+"github:jdx/arbitre" = "3.1.0"
