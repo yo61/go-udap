@@ -17,14 +17,13 @@ repos:
       - id: commitlint
         stages: [commit-msg]
         additional_dependencies: ['@commitlint/config-conventional']
-  # arbitre publishes no hooks of its own; prek installs this PyPI pin.
+  # arbitre publishes no hooks of its own; mise.toml pins the version.
   - repo: local
     hooks:
       - id: arbitre
         name: Lint GitHub Actions files
         entry: arbitre
-        language: python
-        additional_dependencies: [arbitre==3.1.0]
+        language: system
         types: [yaml]
         files: ^(\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)
   - repo: local
